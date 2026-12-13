@@ -1,0 +1,51 @@
+
+# Jmix
+.jmix/
+
+# Gradle
+.gradle/
+build/
+
+# Gradle Wrapper: не игнорировать!
+# gradlew, gradlew.bat и gradle/wrapper должны попасть в Git.
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Другие IDE
+.vscode/
+
+# Java
+*.class
+*.log
+
+# Maven (на случай использования)
+target/
+
+# Vaadin / Frontend
+node_modules/
+src/main/frontend/generated/
+src/main/bundles/
+pnpmfile.js
+vite.generated.ts
+webpack.generated.js
+
+# Локальные настройки приложения и секреты
+.env
+.env.*
+!.env.example
+
+src/main/resources/application-local.properties
+
+# Резервные копии и дампы БД
+*.sql.backup
+*.dump
+*.backup
+
+# ОС
+.DS_Store
+Thumbs.db

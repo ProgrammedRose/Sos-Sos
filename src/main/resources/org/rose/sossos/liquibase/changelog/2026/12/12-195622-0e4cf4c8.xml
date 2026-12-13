@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS"
+        logicalFilePath="org/rose/sossos/liquibase/changelog/2026/12/12-195622-0e4cf4c8.xml">
+    <changeSet id="1" author="Sos-Sos">
+        <createTable tableName="PET">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_PET"/>
+            </column>
+            <column name="NAME" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="SPECIES" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BREED" type="VARCHAR(100)"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="GENDER" type="VARCHAR(20)"/>
+            <column name="OWNER_NAME" type="VARCHAR(150)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="Sos-Sos">
+        <createTable tableName="VACCINATION">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_VACCINATION"/>
+            </column>
+            <column name="PET_ID" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VACCINE_NAME" type="VARCHAR(150)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="VACCINATION_DATE" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="NEXT_VACCINATION_DATE" type="DATE"/>
+            <column name="VETERINARIAN" type="VARCHAR(150)"/>
+            <column name="NOTES" type="TEXT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="Sos-Sos">
+        <addForeignKeyConstraint baseColumnNames="PET_ID" baseTableName="VACCINATION"
+                                 constraintName="FK_VACCINATION_ON_PET" onDelete="CASCADE" referencedColumnNames="ID"
+                                 referencedTableName="PET"/>
+    </changeSet>
+</databaseChangeLog>
